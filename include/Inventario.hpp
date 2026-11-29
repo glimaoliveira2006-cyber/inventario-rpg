@@ -21,6 +21,8 @@ public:
     std::list<Item> listar() const;
     int pesoTotal() const;
     bool vazio() const;
+    void definirItem(const std::string& nome, int peso, int quantidade);
+    const Personagem& getDono() const;
 };
 
 #endif
