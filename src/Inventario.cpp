@@ -1,9 +1,14 @@
 #include "Inventario.hpp"
+#include <stdexcept>
 
 Inventario::Inventario(const Personagem& dono) : dono(dono) {
 }
 
-bool Inventario::coletar(const std::string& nome, int peso, int quantidade) {
+void Inventario::coletar(const std::string& nome, int peso, int quantidade) {
+    if (nome.find(';') != std::string::npos) {
+        throw std::invalid_argument("Nome invalido.");
+    }
+
     std::map<std::string, Item>::iterator it = itens.find(nome);
 
     int pesoAdicionado;
@@ -14,7 +19,7 @@ bool Inventario::coletar(const std::string& nome, int peso, int quantidade) {
     }
 
     if (pesoTotal() + pesoAdicionado > dono.getLimitePeso()) {
-        return false;
+        throw std::invalid_argument("Peso acima do limite.");
     }
 
     if (it != itens.end()) {
@@ -22,32 +27,27 @@ bool Inventario::coletar(const std::string& nome, int peso, int quantidade) {
     } else {
         itens[nome] = Item(nome, peso, quantidade);
     }
-
-    return true;
 }
 
-bool Inventario::usar(const std::string& nome) {
+void Inventario::usar(const std::string& nome) {
     std::map<std::string, Item>::iterator it = itens.find(nome);
     if (it == itens.end()) {
-        return false;
+        throw std::invalid_argument("Item nao encontrado.");
     }
 
     it->second.retirarQuantidade(1);
     if (it->second.getQuantidade() == 0) {
         itens.erase(it);
     }
-
-    return true;
 }
 
-bool Inventario::descartar(const std::string& nome) {
+void Inventario::descartar(const std::string& nome) {
     std::map<std::string, Item>::iterator it = itens.find(nome);
     if (it == itens.end()) {
-        return false;
+        throw std::invalid_argument("Item nao encontrado.");
     }
 
     itens.erase(it);
-    return true;
 }
 
 bool Inventario::buscar(const std::string& nome, Item& resultado) const {
@@ -81,4 +81,15 @@ int Inventario::pesoTotal() const {
 
 bool Inventario::vazio() const {
     return itens.empty();
+}
+
+void Inventario::definirItem(const std::string& nome, int peso, int quantidade) {
+    if (nome.find(';') != std::string::npos) {
+        throw std::invalid_argument("Nome invalido.");
+    }
+    itens[nome] = Item(nome, peso, quantidade);
+}
+
+const Personagem& Inventario::getDono() const {
+    return dono;
 }
