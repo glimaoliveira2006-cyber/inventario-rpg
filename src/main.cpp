@@ -65,12 +65,9 @@ void coletar(Inventario& inventario) {
     int quantidade = lerInteiroPositivo("Quantidade: ");
 
     try {
-        if (inventario.coletar(nome, peso, quantidade)) {
-            std::cout << "Item coletado." << std::endl;
-        } else {
-            std::cout << "Peso acima do limite." << std::endl;
-        }
-    } catch (const std::invalid_argument& e) {
+        inventario.coletar(nome, peso, quantidade);
+        std::cout << "Item coletado." << std::endl;
+    } catch (const std::exception& e) {
         std::cout << e.what() << std::endl;
     }
 }
@@ -78,20 +75,22 @@ void coletar(Inventario& inventario) {
 void usar(Inventario& inventario) {
     std::string nome = lerNome("Nome: ");
 
-    if (inventario.usar(nome)) {
+    try {
+        inventario.usar(nome);
         std::cout << "Item usado." << std::endl;
-    } else {
-        std::cout << "Item nao encontrado." << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
     }
 }
 
 void descartar(Inventario& inventario) {
     std::string nome = lerNome("Nome: ");
 
-    if (inventario.descartar(nome)) {
+    try {
+        inventario.descartar(nome);
         std::cout << "Item descartado." << std::endl;
-    } else {
-        std::cout << "Item nao encontrado." << std::endl;
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
     }
 }
 
