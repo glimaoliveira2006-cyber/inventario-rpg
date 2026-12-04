@@ -20,7 +20,9 @@ std::string lerNome(const std::string& rotulo) {
     std::string nome;
     while (true) {
         std::cout << rotulo;
-        std::getline(std::cin, nome);
+        if (!std::getline(std::cin, nome)) {
+            throw std::runtime_error("Entrada encerrada.");
+        }
         if (!nome.empty()) {
             return nome;
         }
@@ -38,6 +40,9 @@ int lerInteiroPositivo(const std::string& rotulo) {
                 return valor;
             }
         } else {
+            if (std::cin.eof()) {
+                throw std::runtime_error("Entrada encerrada.");
+            }
             std::cin.clear();
             std::cin.ignore(1000, '\n');
         }
@@ -52,6 +57,9 @@ int lerOpcao() {
         if (std::cin >> opcao) {
             std::cin.ignore(1000, '\n');
             return opcao;
+        }
+        if (std::cin.eof()) {
+            throw std::runtime_error("Entrada encerrada.");
         }
         std::cin.clear();
         std::cin.ignore(1000, '\n');
@@ -151,6 +159,9 @@ int main() {
                 personagemValido = true;
             } catch (const std::invalid_argument& e) {
                 std::cout << e.what() << std::endl;
+            } catch (const std::runtime_error& e) {
+                std::cout << e.what() << std::endl;
+                return 1;
             }
         }
     }
