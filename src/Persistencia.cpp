@@ -63,6 +63,15 @@ bool Persistencia::carregar(const std::string& caminho, std::string& nomePersona
         lidos.push_back(Item(campos[0], peso, quantidade));
     }
 
+    long long total = 0;
+    std::list<Item>::const_iterator it;
+    for (it = lidos.begin(); it != lidos.end(); ++it) {
+        total += static_cast<long long>(it->getPeso()) * it->getQuantidade();
+    }
+    if (total > limite) {
+        throw std::runtime_error("Arquivo invalido: peso acima do limite.");
+    }
+
     nomePersonagem = nome;
     limitePeso = limite;
     itens = lidos;
